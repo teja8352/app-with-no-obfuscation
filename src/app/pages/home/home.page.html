@@ -1,0 +1,99 @@
+<ion-header class="app-header">
+  <ion-toolbar class="app-toolbar">
+    <ion-title>
+      <div class="title-row">
+        <span class="title-primary">My Tasks</span>
+        <span class="title-sub">Stay on top of your day</span>
+      </div>
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button class="icon-btn icon-btn-secondary">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="app-content">
+  <section class="stats-section ion-padding-horizontal ion-padding-top">
+    <div class="stats-card">
+      <div class="stats-left">
+        <div class="stats-label">Overview</div>
+        <div class="stats-values" *ngIf="stats$ | async as stats">
+          <span class="stats-total">{{ stats.total }} tasks</span>
+          <div class="stats-pills">
+            <ion-chip class="chip chip-completed">
+              <ion-badge color="success">{{ stats.completed }}</ion-badge>
+              <ion-text>Done</ion-text>
+            </ion-chip>
+            <ion-chip class="chip chip-pending">
+              <ion-badge color="warning">{{ stats.pending }}</ion-badge>
+              <ion-text>Pending</ion-text>
+            </ion-chip>
+          </div>
+        </div>
+      </div>
+      <div class="stats-right">
+        <ion-button class="primary-gradient-btn" (click)="openAddModal()">
+          <ion-icon name="add" slot="start"></ion-icon>
+          New Task
+        </ion-button>
+      </div>
+    </div>
+  </section>
+
+  <section class="list-section ion-padding-horizontal ion-padding-top">
+    <div class="list-header">
+      <div class="list-title">Today</div>
+      <button type="button" class="clear-completed-btn" (click)="clearCompleted()">
+        Clear completed
+      </button>
+    </div>
+
+    @if(tasks$ | async; as tasks) {
+    <ion-list lines="none">
+      @if(tasks.length) {
+      <ion-item class="ion-margin-bottom" *ngFor="let task of tasks; trackBy: trackByTaskId">
+        <ion-checkbox [checked]="task.completed" (ionChange)="toggleCompleted(task)" slot="start"></ion-checkbox>
+        <ion-label [class.task-completed]="task.completed">
+          <h3 class="task-title">{{ task.title }}</h3>
+          @if(task.notes) {
+          <p class="task-notes">{{ task.notes }}</p>
+          }
+        </ion-label>
+        <ion-buttons slot="end">
+          <ion-button fill="clear" (click)="openEditModal(task)">
+            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" color="danger" class="" (click)="deleteTask(task)">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-item>
+      } @else {
+      <div class="empty-state">
+        <div class="empty-icon">
+          <ion-icon name="checkmark-done-outline"></ion-icon>
+        </div>
+        <div class="empty-title">You’re all caught up</div>
+        <div class="empty-subtitle">
+          Add a new task to start organizing your day.
+        </div>
+        <ion-button class="primary-gradient-btn" (click)="openAddModal()">
+          <ion-icon name="add" slot="start"></ion-icon>
+          Add your first task
+        </ion-button>
+      </div>
+      }
+    </ion-list>
+    }
+  </section>
+
+  <!-- Floating Add button for quick access on mobile -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button class="fab-btn-primary" (click)="openAddModal()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

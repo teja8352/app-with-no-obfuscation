@@ -34,4 +34,67 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+/* Import Google Font (Space Grotesk) - optional, you can move to index.html too */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+html,
+body {
+  height: 100%;
+  background: var(--ion-background-color);
+  color: var(--ion-text-color);
+  font-family: var(--ion-font-family);
+}
+
+body.dark,
+body {
+  --ion-background-color: #0b0e2a;
+  --ion-text-color: var(--ion-color-light);
+}
+
+/* Remove default focus outline to rely on custom styling (optional) */
+* {
+  outline: none;
+}
+
+/* Shared utility classes (if you want to reuse them everywhere) */
+
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--app-radius-lg);
+  --padding-start: 0;
+  --padding-end: 0;
+
+  ion-icon {
+    font-size: 24px;
+  }
+}
+
+.icon-btn-primary {
+  --background: var(--app-primary-gradient);
+  --background-activated: var(--app-primary-gradient);
+  --background-focused: var(--app-primary-gradient);
+  border: none;
+}
+
+.icon-btn-secondary {
+  --background: transparent;
+  // border: 1px solid var(--app-border-subtle);
+}
+
+.primary-gradient-btn {
+  --background: var(--app-primary-gradient);
+  --background-activated: var(--app-primary-gradient);
+  --background-focused: var(--app-primary-gradient);
+}
+
+/* Ensure Ion content uses dark background by default */
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+ion-button {
+  text-transform: capitalize;
+}

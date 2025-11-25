@@ -1,0 +1,93 @@
+:host {
+  --background: var(--ion-color-dark);
+  --color: var(--ion-color-light);
+
+  display: block;
+}
+
+.modal-header {
+  background: var(--ion-color-dark);
+}
+
+.modal-toolbar {
+  --background: transparent;
+  --border-color: transparent;
+  padding-inline: 16px;
+
+  ion-title {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+}
+
+.modal-content {
+  --background: var(--ion-color-dark);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-item {
+  --background: rgba(255, 255, 255, 0.02);
+  --border-radius: var(--app-radius-lg);
+  --padding-start: 12px;
+  --padding-end: 12px;
+  margin-bottom: 4px;
+
+  ion-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ion-color-medium);
+    margin-bottom: 4px;
+  }
+
+  ion-input,
+  ion-textarea {
+    --padding-start: 0;
+    --padding-end: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.error {
+  font-size: 0.75rem;
+  color: var(--ion-color-danger);
+  margin: -6px 4px 4px;
+}
+
+.modal-footer {
+  background: var(--ion-color-dark);
+}
+
+/* Reuse shared button styles */
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--app-radius-lg);
+  --padding-start: 0;
+  --padding-end: 0;
+
+  ion-icon {
+    font-size: 24px;
+  }
+}
+
+.icon-btn-secondary {
+  --background: transparent;
+  // border: 1px solid var(--app-border-subtle);
+}
+
+.primary-gradient-btn {
+  height: 48px;
+  border-radius: 999px;
+  --background: var(--app-primary-gradient);
+  --background-activated: var(--app-primary-gradient);
+  --background-focused: var(--app-primary-gradient);
+  --border-radius: 999px;
+  --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  font-weight: 600;
+}

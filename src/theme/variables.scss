@@ -1,2 +1,69 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+/** Ionic Variables and Theming */
+
+/** Colors **/
+
+:root {
+  /** Brand colors based on provided palette */
+  /** Primary: #FF1C7E */
+  --ion-color-primary: #ff1c7e;
+  --ion-color-primary-rgb: 255, 28, 126;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #e01a70;
+  --ion-color-primary-tint: #ff5f5d;
+
+  /** Secondary: #5278FC */
+  --ion-color-secondary: #5278fc;
+  --ion-color-secondary-rgb: 82, 120, 252;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #486ae0;
+  --ion-color-secondary-tint: #6b8cff;
+
+  /** Dark: #1E2661 */
+  --ion-color-dark: #1e2661;
+  --ion-color-dark-rgb: 30, 38, 97;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #1a2055;
+  --ion-color-dark-tint: #363d71;
+
+  /** Light text: #FFFFFF and Light gray: #969AB5 */
+  --ion-color-light: #ffffff;
+  --ion-color-light-rgb: 255, 255, 255;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #e0e0e0;
+  --ion-color-light-tint: #ffffff;
+
+  --ion-color-medium: #969ab5;
+  --ion-color-medium-rgb: 150, 154, 181;
+  --ion-color-medium-contrast: #000000;
+  --ion-color-medium-contrast-rgb: 0, 0, 0;
+  --ion-color-medium-shade: #8488a0;
+  --ion-color-medium-tint: #a2a6bd;
+
+  /** Background and surface for dark theme */
+  --ion-background-color: #0b0e2a;
+  --ion-background-color-rgb: 11, 14, 42;
+
+  --ion-text-color: var(--ion-color-light);
+  --ion-border-color: rgba(150, 154, 181, 0.3);
+
+  /** App design tokens */
+  --app-radius-lg: 16px;
+  --app-primary-gradient: linear-gradient(
+    180deg,
+    var(--ion-color-primary-tint) 0%,
+    var(--ion-color-primary) 100%
+  );
+  --app-border-subtle: rgba(150, 154, 181, 0.3);
+
+  /** Font family */
+  --ion-font-family: "Space Grotesk", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* iOS / Material overrides if needed can go here */
