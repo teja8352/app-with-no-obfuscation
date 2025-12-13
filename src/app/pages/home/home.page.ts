@@ -1,4 +1,4 @@
-import { CommonModule, NgFor, NgIf } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   AlertController,
@@ -39,8 +39,6 @@ import { CwIonPasscodeComponent } from 'src/app/components/cw-ion-passcode/cw-io
     IonNote,
     IonButtons,
     CommonModule,
-    NgIf,
-    NgFor,
     IonHeader,
     IonToolbar,
     IonTitle,

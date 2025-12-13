@@ -20,7 +20,8 @@
     <div class="stats-card">
       <div class="stats-left">
         <div class="stats-label">Overview</div>
-        <div class="stats-values" *ngIf="stats$ | async as stats">
+        @if (stats$ | async; as stats) {
+        <div class="stats-values">
           <span class="stats-total">{{ stats.total }} tasks</span>
           <div class="stats-pills">
             <ion-chip class="chip chip-completed">
@@ -33,6 +34,7 @@
             </ion-chip>
           </div>
         </div>
+        }
       </div>
       <div class="stats-right">
         <ion-button class="primary-gradient-btn" (click)="openAddModal()">
@@ -54,7 +56,8 @@
     @if(tasks$ | async; as tasks) {
     <ion-list lines="none">
       @if(tasks.length) {
-      <ion-item class="ion-margin-bottom" *ngFor="let task of tasks; trackBy: trackByTaskId">
+      @for (task of tasks; track trackByTaskId($index, task)) {
+      <ion-item class="ion-margin-bottom">
         <ion-checkbox [checked]="task.completed" (ionChange)="toggleCompleted(task)" slot="start"></ion-checkbox>
         <ion-label [class.task-completed]="task.completed">
           <h3 class="task-title">{{ task.title }}</h3>
@@ -71,6 +74,7 @@
           </ion-button>
         </ion-buttons>
       </ion-item>
+      }
       } @else {
       <div class="empty-state">
         <div class="empty-icon">

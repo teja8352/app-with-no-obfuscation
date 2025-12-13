@@ -18,14 +18,16 @@
       <ion-label position="stacked">Title</ion-label>
       <ion-input type="text" formControlName="title" placeholder="What do you need to do?"></ion-input>
     </ion-item>
-    <div class="error" *ngIf="form.get('title')?.touched && form.get('title')?.invalid">
-      Title is required.
-    </div>
+    @if (form.get('title')?.touched && form.get('title')?.invalid) {
+      <div class="error">
+        Title is required.
+      </div>
+    }
 
     <ion-item lines="none" class="form-item">
       <ion-label position="stacked">Notes</ion-label>
       <ion-textarea formControlName="notes" rows="4" auto-grow="true"
-        placeholder="Add any additional details..."></ion-textarea>
+      placeholder="Add any additional details..."></ion-textarea>
     </ion-item>
 
     <ion-button expand="block" class="primary-gradient-btn" (click)="submit()">

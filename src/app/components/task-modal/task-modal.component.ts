@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import {
   IonContent,
   IonHeader,
@@ -29,7 +29,6 @@ import { Task } from 'src/app/services/task';
   templateUrl: './task-modal.component.html',
   styleUrls: ['./task-modal.component.scss'],
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     IonContent,
     IonHeader,
