@@ -1,0 +1,16 @@
+<ion-input-otp
+  [length]="length"
+  [shape]="shape"
+  [pattern]="pattern"
+  [fill]="fill"
+  [inputmode]="inputmode"
+  (ionInput)="onPasscodeChange($event)"
+  (ionChange)="onPasscodeChange($event)"
+  (ionBlur)="onBlurPasscode($event)"
+  (ionFocus)="onFocusPasscode($event)"
+  (ionComplete)="onCompletePasscode($event)"
+  [value]="passcode"
+  [disabled]="disabledPasscode"
+  class="passcode-container"
+>
+</ion-input-otp>

@@ -22,10 +22,12 @@ import {
   IonToolbar,
   ModalController,
   Platform,
+  IonFabList,
 } from '@ionic/angular/standalone';
 import { map, Observable } from 'rxjs';
 import { Task, TaskService } from 'src/app/services/task';
 import { TaskModalComponent } from '../../components/task-modal/task-modal.component';
+import { CwIonPasscodeComponent } from 'src/app/components/cw-ion-passcode/cw-ion-passcode.component';
 
 @Component({
   selector: 'app-home',
@@ -33,6 +35,7 @@ import { TaskModalComponent } from '../../components/task-modal/task-modal.compo
   styleUrls: ['./home.page.scss'],
   standalone: true,
   imports: [
+    IonFabList,
     IonNote,
     IonButtons,
     CommonModule,
@@ -54,6 +57,7 @@ import { TaskModalComponent } from '../../components/task-modal/task-modal.compo
     IonFabButton,
     IonBadge,
     IonChip,
+    CwIonPasscodeComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -68,6 +72,11 @@ export class HomePage {
       return { total, completed, pending };
     })
   );
+
+  passcode = '';
+  passcodeInvalid = false;
+  passcodeComplete = false;
+  supressBlurValidation = false;
 
   constructor(
     private readonly taskService: TaskService,
@@ -164,5 +173,31 @@ export class HomePage {
 
   clearCompleted(): void {
     this.taskService.clearCompleted();
+  }
+
+  onBlurPasscode(event: any) {
+    if (this.supressBlurValidation) {
+      return;
+    }
+    if (this.passcodeComplete) return;
+    this.passcodeInvalid = true;
+    this.setPasscode('');
+  }
+
+  onFocusPasscode(event: any) {
+    this.passcodeInvalid = false;
+  }
+
+  onCompletePasscode(event: any) {
+    this.passcodeComplete = true;
+  }
+
+  onPasscodeValueChange(event: any) {
+    this.passcode = event?.detail?.value ? event?.detail?.value : '';
+    this.passcodeComplete = this.passcode.length === 6;
+  }
+
+  setPasscode(val: string) {
+    this.passcode = val;
   }
 }

@@ -90,6 +90,11 @@
     }
   </section>
 
+  <app-cw-ion-passcode [invalid]="passcodeInvalid" (onPasscodeValueChangeEventEmitter)="onPasscodeValueChange($event)"
+    (onBlurEventEmitter)="onBlurPasscode($event)" (onFocusEventEmitter)="onFocusPasscode($event)"
+    (onCompleteEventEmitter)="onCompletePasscode($event)" length="6" shape="soft" pattern="[0-9]" fill="outline"
+    inputmode="numeric"></app-cw-ion-passcode>
+
   <!-- Floating Add button for quick access on mobile -->
   <ion-fab slot="fixed" vertical="bottom" horizontal="end">
     <ion-fab-button class="fab-btn-primary" (click)="openAddModal()">
